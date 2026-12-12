@@ -90,15 +90,20 @@
 {% if (gigs) %}
         <h2 class="my-3">Upcoming performances</h2>
         <div class="border-start border-3 border-success ps-3 mb-4 text-start">
-            <p class="fs-4 mb-1">🎭 <em>Rudolph</em>, the musical</p>
-            <p class="mb-2">Island Theatre Workshop<br>
-                Katharine Cornell Theatre, <span class="text-nowrap">Vineyard Haven</span></p>
-            <p class="mb-2 fw-bold">Fri Dec 4, 7:00 pm<br>
-                Sat Dec 5, 3:00 pm &amp; 7:00 pm<br>
-                Sun Dec 6, 3:00 pm</p>
-            <p class="mb-2">Tickets: $25 adults, $15 children, 4 and under free &mdash;
-                <a href="https://itwmvy.org" target="_blank" rel="noopener">itwmvy.org</a></p>
-            <p class="mb-0 past-gig-note">Featuring yours truly as Santa Claus, in my Island Theatre Workshop debut!</p>
+            <p class="fs-4 mb-1">🎸 Jazz Vocalists &amp; the Jeremy Berlin Trio</p>
+            <p class="mb-2">Pathways Arts, <span class="text-nowrap">Chilmark</span></p>
+            <p class="mb-2 fw-bold">Late January 2027 &mdash; date to be announced</p>
+            <p class="mb-0 past-gig-note">Yours truly will be one of several vocalists in the fourth annual
+                edition of this show, organized by Jeremy Berlin.</p>
+        </div>
+        <div class="border-start border-3 border-success ps-3 mb-4 text-start">
+            <p class="fs-4 mb-1">🎸 David Mintz &amp; Friends</p>
+            <p class="mb-2">Pathways Arts, <span class="text-nowrap">Chilmark</span></p>
+            <p class="mb-2 fw-bold">Saturday, March 27, 2027</p>
+            <p class="mb-0 past-gig-note">I am delighted to present an unusual, eclectic program of superb and rarely heard music:
+                four-part settings of songs by the great Elizabethan lutenist and composer John Dowland;
+                Bach’s Two-Part Inventions played on two electric guitars; and more.
+                Featuring Lucas Ostinato, with singers to be announced.</p>
         </div>
         {# for music gigs:
         <p class="mb-3 invite-line mt-4">
@@ -118,7 +123,10 @@
 
         {# newest first #}
         {% set past_gigs = [
-            { kind: 'music', date: 'Ocotber 1, 2026', venue: 'Vineyard Haven Yacht Club', town: 'Vineyard Haven',
+            { kind: 'theater', date: 'December 4 – 6, 2026', venue: '<em>Rudolph</em>, the musical, Katharine Cornell Theatre',
+              town: 'Vineyard Haven',
+              note: 'Yours truly played Santa Claus, in my Island Theatre Workshop debut &mdash; presented by <a href="https://itwmvy.org" target="_blank" rel="noopener">Island Theatre Workshop</a>' },
+            { kind: 'music', date: 'October 1, 2026', venue: 'Vineyard Haven Yacht Club', town: 'Vineyard Haven',
             'note': 'A private event for the MV Hospice volunteers'},
             { kind: 'music', date: 'September 4, 2026', venue: 'First Fridays Festival, Owen Park', town: 'Vineyard Haven' },
             { kind: 'music', date: 'August 9 & 17, 2026', venue: 'Built on Stilts', town: 'Oak Bluffs',
