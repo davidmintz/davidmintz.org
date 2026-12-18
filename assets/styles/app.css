@@ -3,13 +3,16 @@
 /* @import './music.css'; */
 /* ------------------------------------ */
 #banner {
-    background: url("../images/20201130_093445.east-chop.jpg") no-repeat;
-    min-height : 180px;
+    /* photo is 360px tall; at 185px this shows roughly y=110..295, trimming sky off
+       the top and grass off the bottom. On large screens the heading is top-aligned (base.html.twig)
+       so it sits over open water; the tree's tip starts ~75px down */
+    background: url("../images/20201130_093445.east-chop.jpg") no-repeat left 63%;
+    min-height : 140px;
 
 }
 @media(min-width: 992px) {
     #banner {
-        height: 320px;
+        height: 185px;
     }
     #banner h1 {
         font-size: 4rem;

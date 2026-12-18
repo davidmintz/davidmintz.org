@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+{% block title %}Pathways Arts, March 27, 2027 | {{ parent() }}{% endblock %}
+{% block body %}
+{# source: ~/docs/music/pathways-march-2027/program.odt
+   note to self, from the draft: "that's about 40 minutes. some jazz standards?" #}
+{% set program = [
+    { heading: 'Music of John Dowland', pieces: [
+        { title: 'If My Complaints', performers: '[Jen?] and David, guitar' },
+        { title: 'Flow My Tears', performers: 'Jessica and David, guitar' },
+        { title: 'Come Again, Sweet Love', performers: 'SATB' },
+        { title: 'Can She Excuse?', performers: 'SATB' },
+        { title: 'Come Heavy Sleep', performers: 'SATB' },
+        { title: 'Sleep Wayward Thoughts', performers: 'SATB' },
+        { title: 'My Lord Chamberlain his Galliard', performers: 'Lucas and David, guitars' },
+    ]},
+    { heading: 'J. S. Bach', pieces: [
+        { title: 'Three Two-Part Inventions', performers: 'Lucas and David, guitars' },
+    ]},
+    { heading: 'Music of Brazil', performers: 'Lucas and David, guitars', pieces: [
+        { title: 'O barquinho' },
+        { title: 'O pato' },
+        { title: 'Brasileirinho' },
+    ]},
+] %}
+    <h2 class="mb-4">Pathways Arts &ndash; March 27, 2027</h2>
+    {% for section in program %}
+        <section class="mb-4">
+            <h4 class="border-bottom pb-1">{{ section.heading }}</h4>
+            {% if section.performers is defined %}
+                <p class="fst-italic mb-2">{{ section.performers }}</p>
+            {% endif %}
+            <ul class="list-unstyled ms-2">
+                {% for piece in section.pieces %}
+                    <li class="mb-2">
+                        <span class="fw-semibold">{{ piece.title }}</span>
+                        {% if piece.performers is defined %}
+                            <br><span class="fst-italic text-muted">{{ piece.performers }}</span>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endfor %}
+{% endblock %}
