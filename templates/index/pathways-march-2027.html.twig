@@ -1,5 +1,9 @@
 {% extends 'base.html.twig' %}
 {% block title %}Pathways Arts, March 27, 2027 | {{ parent() }}{% endblock %}
+{% block og_meta %}
+        {{ parent() }}
+        <meta name="robots" content="noindex, nofollow">
+{% endblock %}
 {% block body %}
 {# source: ~/docs/music/pathways-march-2027/program.odt
    note to self, from the draft: "that's about 40 minutes. some jazz standards?" #}
@@ -43,5 +47,56 @@
 
     {% endfor %}
     <em>and that’s about 40-45 minutes. shall we do some jazz standards?</em>
+
+{% set rehearsals = [
+    'Thursday, February 11',
+    'Thursday, March 11',
+    'Thursday, March 18',
+] %}
+{% set sheet_music = [
+    { heading: 'SATB', items: [
+        { title: 'Come Again, Sweet Love', file: 'dowland/come_again_sweet_love.pdf' },
+        { title: 'Can She Excuse?', file: 'dowland/can-she-excuse.pdf' },
+        { title: 'Come Heavy Sleep', file: 'dowland/Dowland-Come_Heavy_Sleep.pdf' },
+        { title: 'Sleep Wayward Thoughts', file: 'dowland/Sleep,_wayward_thoughts_Dowland.pdf' },
+    ]},
+    { heading: 'Duo', items: [
+        { title: 'If My Complaints', file: 'dowland/if-my-complaints.voice-and-lute.pdf' },
+        { title: 'Flow My Tears', file: 'dowland/flow-my-tears.pdf' },
+    ]},
+    { heading: 'Instrumental', items: [
+        { title: 'My Lord Chamberlain his Galliard', file: 'dowland/my-lord-chamberlain.his-galliard.duo.pdf' },
+        { title: 'Bach, Invention No. 1', file: 'bach/bach.invention-1.pdf' },
+        { title: 'Bach, Invention No. 4', file: 'bach/bach.invention-4.pdf' },
+        { title: 'Bach, Invention No. 8', file: 'bach/bach.invention-8.pdf' },
+    ]},
+] %}
+    <section class="mt-5 mb-4">
+        <h4 class="border-bottom pb-1">Rehearsals</h4>
+        <ul class="list-unstyled ms-2">
+            {% for r in rehearsals %}
+                <li class="mb-2 fw-semibold">{{ r }}</li>
+            {% endfor %}
+        </ul>
+        <p class="fst-italic text-muted ms-2">all 4:00pm at Lucas' house</p>
+        <p class="ms-2"><span class="fw-semibold">Performance:</span> Pathways Arts, evening of March 27</p>
+    </section>
+    <section class="mb-4">
+        <h4 class="border-bottom pb-1">Sheet Music</h4>
+        {% for group in sheet_music %}
+            <h5 class="mt-3 ms-2">{{ group.heading }}</h5>
+            <ul class="list-unstyled ms-3">
+                {% for item in group.items %}
+                    <li class="mb-2">
+                        {% if item.file is defined %}
+                            <a href="/files/{{ item.file }}" target="_blank">{{ item.title }}</a> (PDF)
+                        {% else %}
+                            {{ item.title }} <span class="fst-italic text-muted">(coming soon)</span>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+    </section>
 {% endblock %}
 
